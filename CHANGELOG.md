@@ -3,6 +3,21 @@
 > 更新弹窗只显示**最新一个版本**的说明，历史版本留在下面备查。
 > 想改文案直接改这个文件，不用动代码。
 
+## 1.3.9 — 专门适配 DSH 0.2.2-rc.5：修复换包脚本不执行
+
+> 本版只针对当前验证宿主 `0.2.2-rc.5` 结算；对不上的写法照旧自动跳过。
+
+### 修复
+
+- 修复 Windows 换包脚本被 detached PowerShell 吞掉：PowerShell 5.1 在 `DETACHED_PROCESS` + `stdio: ignore` 下会立即退出且不执行命令，脚本虽然写了，却从不结束进程、也不挪走 `app.asar`，宿主继续读旧包并弹 `host stopped` 崩溃框。
+- Windows 密封包换包统一改走 detached Node helper，不再依赖 PowerShell；实测可完成 kill → 挪包 → 重启。
+- 修复官方 restart 脚本里的中文注释让 `isWshAscii()` 判假、`wscript` 主路径被跳过的问题；脚本正文改为纯 ASCII。
+- 换包成功后清理 `app.asar.swap-lock`。
+
+### 测试
+
+- 新增回归：换包脚本必须保持 ASCII，三平台都必须路由到 helper。
+
 ## 1.3.8 — 全站弹窗菜单样式统一、修复远端更新说明
 
 ### 改进

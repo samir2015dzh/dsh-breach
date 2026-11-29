@@ -19,10 +19,10 @@ async function counts() {
   const status = await core.patchStatus(aiBase);
   const rows = Object.values(status || {});
   return {
-    total: core.ALL_PATCHES.filter((p) => core.patchAppliesHere(p)).length,
+    total: rows.length,
     applied: rows.filter((s) => s === "applied" || s === "already").length,
     skipped: rows.filter((s) => s === "skipped" || s === "missing_file").length,
-    na: core.ALL_PATCHES.filter((p) => !core.patchAppliesHere(p)).length,
+    na: rows.filter((s) => s === "na").length,
     err: "",
   };
 }

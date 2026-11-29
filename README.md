@@ -6,7 +6,7 @@
 提示词注入 · 宿主规则改写 · 活体校验与一键回滚
 
 [![version](https://img.shields.io/github/package-json/v/zhuchongba-01/dsh-breach?style=flat-square&label=version&color=1783ff)](https://github.com/zhuchongba-01/dsh-breach)
-[![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.5%20~%200.2.2--rc.5-4c6ef5?style=flat-square)](./lib/host-range.json)
+[![DSH](https://img.shields.io/badge/DSH-0.2.2--rc.5-4c6ef5?style=flat-square)](./lib/host-range.json)
 [![surface](https://img.shields.io/badge/surface-desktop%20%7C%20web-4c6ef5?style=flat-square)](#兼容性)
 [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](./LICENSE)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/zhuchongba-01/dsh-breach)
@@ -18,7 +18,7 @@
 
 > [!IMPORTANT]
 > - **只能填完整 GitHub 地址安装**——npm 上同名包只是空壳占位，界面里只填 `dsh-breach` 会报「没有声明组合包」。
-> - **升级顺序：先更新 DSH，再更新插件**。目前已实测验证 `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.5`（见 [`lib/host-range.json`](./lib/host-range.json)）；遇到未验证版本只挂提示、对不上的写法自动跳过，绝不硬改宿主。
+> - **升级顺序：先更新 DSH，再更新插件**。本版专门适配 `0.2.2-rc.5`（见 [`lib/host-range.json`](./lib/host-range.json)）；对不上的写法自动跳过，绝不硬改宿主。
 
 | 面板概览 | 分组内联展开 | 状态筛选 |
 |---|---|---|
@@ -141,12 +141,12 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 ## 兼容性
 
 - **运行环境**：Node.js `>= 18` · `@deepseek-ai/cordis` `^4.0.1` · 支持 `desktop` 与 `web` 双表面
-- **已验证宿主**：`0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.5`（维护在 [`lib/host-range.json`](./lib/host-range.json)）
+- **适配宿主**：`0.2.2-rc.5`（本版专门适配，维护在 [`lib/host-range.json`](./lib/host-range.json)）
 
 <!-- compat:begin -->
 | 项 | 值 | 状态 |
 |---|---|---|
-| 宿主 `0.2.2-rc.5` · web | 81 项结算，69 生效 / 1 跳过 · 5 项本机不适用 | 已验证 |
+| 宿主 `0.2.2-rc.5` · desktop | 86 项结算，74 生效 / 2 跳过 · 10 项本机不适用 | 已验证 |
 > 由 `node scripts/gen-compat.mjs` 生成，别手改数字。
 <!-- compat:end -->
 

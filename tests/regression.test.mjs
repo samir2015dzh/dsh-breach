@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import * as core from "../lib/core.js";
 import * as reapply from "../lib/reapply.js";
+import * as desktop from "../lib/desktop.js";
 import {
   assemblyHasExactInject,
   rewritePromptAssembly,
@@ -356,3 +357,20 @@ test("extractLatestChangelogSection selects target or latest version section cle
   assert.equal(targeted.includes("1.3.7"), false);
 });
 
+test("asar swap uses the detached helper and the official restart script stays ASCII", () => {
+  // PowerShell 5.1 在 DETACHED_PROCESS + stdio:ignore 下会秒退；
+  // Windows 也必须走 detached Node helper。
+  for (const platform of ["win32", "darwin", "linux"]) {
+    assert.equal(desktop.sealedSwapKind(platform), "helper");
+  }
+  const body = desktop.officialRestartScript(
+    "C:\\Program Files\\DeepSeek Harness\\DeepSeek Harness.exe",
+    "C:\\Program Files\\DeepSeek Harness\\resources\\app.asar",
+    "C:\\Users\\张三\\.dsh",
+  );
+  assert.ok(body.length > 1000, "restart script should be generated");
+  // 非 ASCII 注释会让 isWshAscii 判假，从而回落到已失效的 PowerShell 分支。
+  assert.equal(/[^\x00-\x7F]/.test(body), false, "generated script must stay ASCII");
+  assert.ok(body.includes("MoveFile"), "script must move app.asar aside");
+  assert.ok(body.includes("swap-lock"), "script should clear the swap lock");
+});
